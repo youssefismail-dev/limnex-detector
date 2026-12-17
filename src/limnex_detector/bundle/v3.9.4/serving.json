@@ -1,0 +1,7 @@
+{
+  "about": "Serving facts of the v3.9.4 bundle that its fusion manifest does not hold: the feature reading its tree members were trained with, and the red line (the amber line is the manifest's operating_threshold).",
+  "feature_extractor": "site_split",
+  "levels": {
+    "red": 0.6842105263157895
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "provenance": "Manually reviewed. CLOSED corporate registrable domains only (org-controlled, no user-generated content on any same-registrable subdomain). Exact registrable-domain match. UGC/hosting platforms are permanently ineligible -- see serving/allowlist.py INELIGIBLE_HOSTS.",
+  "domains": [
+    "paypal.com",
+    "bankofamerica.com",
+    "chase.com",
+    "wellsfargo.com",
+    "citibank.com",
+    "americanexpress.com",
+    "capitalone.com",
+    "discover.com",
+    "usbank.com",
+    "pnc.com",
+    "netflix.com",
+    "fedex.com",
+    "ups.com",
+    "dhl.com",
+    "irs.gov"
+  ]
+}

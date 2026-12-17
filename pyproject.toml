@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "limnex-detector"
+version = "3.9.4"
+description = "Checks whether a web link looks like phishing, from the link alone (the page is never opened)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Youssef Ismail Mahmoud Sayed" }]
+keywords = ["phishing", "url", "security", "machine-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
+# Pinned: these are the versions verified to give identical scores. scikit-learn (the forest file) and
+# tldextract (its bundled Public Suffix List snapshot feeds the features) must stay exactly as pinned.
+dependencies = [
+    "numpy==2.4.4",
+    "pandas==3.0.3",
+    "scikit-learn==1.9.0",
+    "catboost==1.2.10",
+    "torch==2.13.0",
+    "scipy==1.18.0",
+    "tldextract==5.3.1",
+    "joblib==1.5.3",
+    "idna==3.20",
+    "shap==0.52.0",
+    "fastapi==0.139.2",
+    "uvicorn==0.51.0",
+    "pydantic==2.12.5",
+    "pydantic-settings==2.14.2",
+    "prometheus-client==0.24.1",
+    "huggingface_hub>=0.26",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "httpx2>=2.0",   # starlette's TestClient
+]
+
+[project.scripts]
+limnex-detector = "limnex_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+limnex_detector = [
+    "bundle/*/*",
+    "data/idn/*.json",
+    "data/idn/unicode/*.txt",
+    "serving/*.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

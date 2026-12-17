@@ -1,0 +1,83 @@
+Limnex Detector
+Copyright (c) 2026 Youssef Ismail Mahmoud Sayed
+
+Limnex Detector (its code and its model files) is licensed under the PolyForm Noncommercial License 1.0.0
+(see LICENSE). This file lists the parts made by others and their licences.
+
+
+Third-party parts
+=================
+
+1. Public Suffix List (used through tldextract; not copied into this repository)
+
+   The features read a link's domain with the Public Suffix List snapshot that the tldextract package
+   bundles (tldextract is pinned exactly, so the snapshot is the one the model was trained with).
+   The Public Suffix List is maintained by Mozilla and contributors at https://publicsuffix.org/ and is
+   licensed under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/). tldextract is licensed
+   under the BSD 3-Clause License.
+
+2. Unicode confusables (copied into this repository)
+
+   File: src/limnex_detector/data/idn/unicode/confusables.txt
+   Source: Unicode Security Mechanisms for UTS #39, version 17.0.0 (https://www.unicode.org/reports/tr39/),
+   unchanged. It is licensed under the Unicode License v3, whose text follows.
+
+   UNICODE LICENSE V3
+
+   COPYRIGHT AND PERMISSION NOTICE
+
+   Copyright © 1991-2025 Unicode, Inc.
+
+   NOTICE TO USER: Carefully read the following legal agreement. BY
+   DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+   SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+   TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+   DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of data files and any associated documentation (the "Data Files") or
+   software and any associated documentation (the "Software") to deal in the
+   Data Files or Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, and/or sell
+   copies of the Data Files or Software, and to permit persons to whom the
+   Data Files or Software are furnished to do so, provided that either (a)
+   this copyright and permission notice appear with all copies of the Data
+   Files or Software, or (b) this copyright and permission notice appear in
+   associated Documentation.
+
+   THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+   THIRD PARTY RIGHTS.
+
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+   BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+   OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+   WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+   ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+   FILES OR SOFTWARE.
+
+   Except as contained in this notice, the name of a copyright holder shall
+   not be used in advertising or otherwise to promote the sale, use or other
+   dealings in these Data Files or Software without prior written
+   authorization of the copyright holder.
+
+Other dependencies (numpy, pandas, scikit-learn, CatBoost, PyTorch, SHAP, FastAPI and the rest listed in
+pyproject.toml) are installed by pip from their own distributions and keep their own licences. No other
+third-party file is copied into this repository.
+
+
+Training data
+=============
+
+The model was trained on data that includes sources licensed for non-commercial research only. That is one
+reason why commercial use of Limnex Detector needs a separate licence from the author: to ask for one, open an
+issue in this repository titled "Commercial licence". No links or rows of the training data are included in
+this repository or in the model files.
+
+Popular sites list (src/limnex_detector/serving/popular_homepages.json)
+------------------------------------------------------------------------
+The first 1,000 domains of the Tranco list N26XW (https://tranco-list.eu/list/N26XW), a research ranking of popular
+sites: V. Le Pochat, T. Van Goethem, S. Tajalizadehkhoob, M. Korczyński and W. Joosen, "Tranco: A Research-Oriented
+Top Sites Ranking Hardened Against Manipulation", NDSS 2019. Tranco combines rankings whose terms include
+non-commercial ones; a commercial licensee of Limnex Detector must replace this list with one it may use commercially.
